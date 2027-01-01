@@ -10,6 +10,18 @@ les anciennes adresses en `…/arbre-tanguy/` ne fonctionnent plus) :
 
 ---
 
+## 🔎 Lire l'arbre
+
+- **Pastille dorée « + 12 »** : 12 ascendants à afficher ; un clic ouvre la génération suivante.
+- **Recherche** : par nom ou prénom, dans l'arbre affiché.
+- **Couleurs** : une par grand-parent. Un clic sur un nom de branche en bas affiche cette branche seule.
+- **Partir d'un autre ancêtre** : ouvrir sa fiche, puis « Afficher l'arbre à partir de… » ;
+  le chemin en haut et le bouton « Départ » ramènent à l'arbre complet.
+- **Vue horizontale ou verticale** : bouton ↕ / ↔, le choix est mémorisé sur l'appareil.
+- Case arrondie : femme. ∞ et bord en pointillé : ancêtre présent plusieurs fois.
+
+---
+
 ## 📁 Structure du dépôt
 
 ```
