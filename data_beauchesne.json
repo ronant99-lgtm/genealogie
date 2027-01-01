@@ -2808,14 +2808,14 @@
                                                       "bio": "<p>Hermann Frowin est né en 1540 à Lennep. Il a été enterré en 1595 à Lennep. Il a épousé Margarete Hammacher. (source Ahnen Blank)</p>",
                                                       "unions": [
                                                         {
-                                                          "conjoint": "Margarete HAMMACHER (ca 1544 – ?)",
+                                                          "conjoint": "Margarete HAMMACHER (v. 1544 – ?)",
                                                           "date": "",
                                                           "lieu": "",
                                                           "notes": ""
                                                         }
                                                       ],
                                                       "fratrie": [
-                                                        "Kaspar FROWEIN (ca 1550 – ca 1613)"
+                                                        "Kaspar FROWEIN (v. 1550 – v. 1613)"
                                                       ],
                                                       "sources": [
                                                         "Ahnen Blank — Dr Albrecht BLANK"
@@ -2886,9 +2886,9 @@
                                                       "surname": "HAMMACHER",
                                                       "name": "Margarete\nHAMMACHER",
                                                       "gender": "F",
-                                                      "born": "ca 1544",
+                                                      "born": "v. 1544",
                                                       "died": null,
-                                                      "date_naissance": "ca 1544",
+                                                      "date_naissance": "vers 1544",
                                                       "date_deces": "",
                                                       "lieu_naissance": "Lennep (Remscheid)",
                                                       "lieu_deces": "Allemagne",
@@ -2943,9 +2943,9 @@
                                                       "surname": "RITTERSHAUS",
                                                       "name": "Kaspar\nRITTERSHAUS",
                                                       "gender": "M",
-                                                      "born": "ca 1559",
+                                                      "born": "v. 1559",
                                                       "died": null,
-                                                      "date_naissance": "ca 1559",
+                                                      "date_naissance": "vers 1559",
                                                       "date_deces": "",
                                                       "lieu_naissance": "Barmen (Wuppertal)",
                                                       "lieu_deces": "",
@@ -2954,7 +2954,7 @@
                                                       "bio": "<p>Kaspar Rittershaus est né avant 1559 à Barmen. Il a épousé Anna Teschemacher. (source Ahnen Blank)</p>",
                                                       "unions": [
                                                         {
-                                                          "conjoint": "Anna TESCHEMACHER (ca 1535 – ?)",
+                                                          "conjoint": "Anna TESCHEMACHER (v. 1535 – ?)",
                                                           "date": "",
                                                           "lieu": "",
                                                           "notes": ""
@@ -2971,9 +2971,9 @@
                                                       "surname": "TESCHEMACHER",
                                                       "name": "Anna\nTESCHEMACHER",
                                                       "gender": "F",
-                                                      "born": "ca 1535",
+                                                      "born": "v. 1535",
                                                       "died": null,
-                                                      "date_naissance": "ca 1535",
+                                                      "date_naissance": "vers 1535",
                                                       "date_deces": "",
                                                       "lieu_naissance": "Barmen (Wuppertal)",
                                                       "lieu_deces": "Allemagne",
@@ -2982,7 +2982,7 @@
                                                       "bio": "<p>Anna Teschemacher est née avant 1535 à Barmen. Elle épousa Kaspar Rittershaus. (source Ahnen Blank)</p>",
                                                       "unions": [
                                                         {
-                                                          "conjoint": "Kaspar RITTERSHAUS (ca 1559 – ?)",
+                                                          "conjoint": "Kaspar RITTERSHAUS (v. 1559 – ?)",
                                                           "date": "",
                                                           "lieu": "",
                                                           "notes": ""
@@ -4047,9 +4047,9 @@
                               "name": "Pierre\nSERREAU",
                               "gender": "M",
                               "born": "1754",
-                              "died": "BET 23 SEP 1805 AND 22 SEP 1806",
+                              "died": "1805/1806",
                               "date_naissance": "6 janvier 1754",
-                              "date_deces": "BET 23 SEP 1805 AND 22 SEP 1806",
+                              "date_deces": "entre le 23 septembre 1805 et le 22 septembre 1806",
                               "lieu_naissance": "La Croix-du-Perche",
                               "lieu_deces": "Brou",
                               "profession": "",
@@ -4326,7 +4326,7 @@
                               "bio": "",
                               "unions": [
                                 {
-                                  "conjoint": "Pierre François SERREAU (1754 – BET 23 SEP 1805 AND 22 SEP 1806)",
+                                  "conjoint": "Pierre François SERREAU (1754 – 1805/1806)",
                                   "date": "11 juillet 1780",
                                   "lieu": "Montigny le Chartif",
                                   "notes": ""
@@ -6865,7 +6865,7 @@
                             "Marie COLSON (1760 – 1812)",
                             "Nicolas COLSON (v. 1761 – ?)",
                             "Christophe COLSON (av. 1762 – ap. 1820)",
-                            "François COLSON (v. 1767 – BET 1833 AND 1847)"
+                            "François COLSON (v. 1767 – 1833/1847)"
                           ],
                           "children": [
                             {
@@ -6885,7 +6885,7 @@
                               "bio": "<p>cultivateur</p>",
                               "unions": [
                                 {
-                                  "conjoint": "Elisabeth MATHIEU (av. 1729 – BET 1789 AND 1798)",
+                                  "conjoint": "Elisabeth MATHIEU (av. 1729 – 1789/1798)",
                                   "date": "26 novembre 1743",
                                   "lieu": "Sivry-la-Perche",
                                   "notes": ""
@@ -7092,9 +7092,9 @@
                               "name": "Elisabeth\nMATHIEU",
                               "gender": "F",
                               "born": "av. 1729",
-                              "died": "BET 1789 AND 1798",
+                              "died": "1789/1798",
                               "date_naissance": "avant 1729",
-                              "date_deces": "BET 1789 AND 1798",
+                              "date_deces": "entre 1789 et 1798",
                               "lieu_naissance": "Sivry-la-Perche",
                               "lieu_deces": "",
                               "profession": "",
@@ -7134,7 +7134,7 @@
                                   "bio": "",
                                   "unions": [
                                     {
-                                      "conjoint": "Elisabeth GIRAUX (av. 1703 – BET 1749 AND 1766)",
+                                      "conjoint": "Elisabeth GIRAUX (av. 1703 – 1749/1766)",
                                       "date": "7 novembre 1719",
                                       "lieu": "Sivry-la-Perche",
                                       "notes": ""
@@ -7152,9 +7152,9 @@
                                   "name": "Elisabeth\nGIRAUX",
                                   "gender": "F",
                                   "born": "av. 1703",
-                                  "died": "BET 1749 AND 1766",
+                                  "died": "1749/1766",
                                   "date_naissance": "avant 1703",
-                                  "date_deces": "BET 1749 AND 1766",
+                                  "date_deces": "entre 1749 et 1766",
                                   "lieu_naissance": "Sivry-la-Perche",
                                   "lieu_deces": "",
                                   "profession": "",
@@ -7226,7 +7226,7 @@
                                           "bio": "",
                                           "unions": [
                                             {
-                                              "conjoint": "Bastienne JACQUEMIN (av. 1654 – BET 1689 AND 1698)",
+                                              "conjoint": "Bastienne JACQUEMIN (av. 1654 – 1689/1698)",
                                               "date": "avant 1666",
                                               "lieu": "",
                                               "notes": ""
@@ -7245,9 +7245,9 @@
                                           "name": "Bastienne\nJACQUEMIN",
                                           "gender": "F",
                                           "born": "av. 1654",
-                                          "died": "BET 1689 AND 1698",
+                                          "died": "1689/1698",
                                           "date_naissance": "avant 1654",
-                                          "date_deces": "BET 1689 AND 1698",
+                                          "date_deces": "entre 1689 et 1698",
                                           "lieu_naissance": "",
                                           "lieu_deces": "",
                                           "profession": "",
@@ -7543,9 +7543,9 @@
                               "name": "Alexandre\nTHÉNOT",
                               "gender": "M",
                               "born": "av. 1722",
-                              "died": "avant 9 Prairial An 13",
+                              "died": "av. 1805",
                               "date_naissance": "avant 1722",
-                              "date_deces": "avant 9 Prairial An 13",
+                              "date_deces": "avant 29 mai 1805 (9 prairial an XIII)",
                               "lieu_naissance": "",
                               "lieu_deces": "Dieue (Dieue-sur-Meuse)",
                               "profession": "",
@@ -7559,7 +7559,7 @@
                                   "notes": ""
                                 },
                                 {
-                                  "conjoint": "Anne PIERRON (1721 – après 1791 et avant 9 Prairial An 13)",
+                                  "conjoint": "Anne PIERRON (1721 – 1791/1805)",
                                   "date": "3 janvier 1748",
                                   "lieu": "Dieue (Dieue-sur-Meuse)",
                                   "notes": ""
@@ -7630,9 +7630,9 @@
                               "name": "Anne\nPIERRON",
                               "gender": "F",
                               "born": "1721",
-                              "died": "après 1791 et avant 9 Prairial An 13",
+                              "died": "1791/1805",
                               "date_naissance": "1 avril 1721",
-                              "date_deces": "après 1791 et avant 9 Prairial An 13",
+                              "date_deces": "après 1791 et avant 29 mai 1805 (9 prairial an XIII)",
                               "lieu_naissance": "Dugny-sur-Meuse",
                               "lieu_deces": "",
                               "profession": "",
@@ -7640,7 +7640,7 @@
                               "bio": "<p>a une soeur prénommée Marguerite, marraine de sa fille Marguerite.</p><p>vraisemblablement + à Dieue</p>",
                               "unions": [
                                 {
-                                  "conjoint": "Alexandre THÉNOT (av. 1722 – avant 9 Prairial An 13)",
+                                  "conjoint": "Alexandre THÉNOT (av. 1722 – av. 1805)",
                                   "date": "3 janvier 1748",
                                   "lieu": "Dieue (Dieue-sur-Meuse)",
                                   "notes": ""

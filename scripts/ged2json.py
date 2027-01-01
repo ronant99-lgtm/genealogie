@@ -103,11 +103,40 @@ def parse_gedcom(path):
 
 
 # ─── Dates ──────────────────────────────────────────────────────────────
+REP_LIBRE_RE = re.compile(r"\b(\d{1,2})\s+(%s)\s+an\s+(\d{1,2})\b" % "|".join(REP_MONTHS_FR[:12]), re.I)
+
+
+def date_libre(v):
+    """Date saisie en toutes lettres dans Gramps (« ca 1544 », « avant 9 Prairial An 13 »)."""
+    def republicain(m):
+        mois = REP_MONTHS[[x.lower() for x in REP_MONTHS_FR].index(m[2].lower())]
+        return parse_date(f"@#DFRENCH R@ {m[1]} {mois} {m[3]}")["texte"]
+    texte = REP_LIBRE_RE.sub(republicain, v)
+    texte = re.sub(r"^(?:ca|circa|env\.?|environ)\s+(?=\d)", "vers ", texte, flags=re.I)
+    annees = re.findall(r"\b\d{4}\b", texte)
+    if not annees:
+        return {"texte": texte, "court": texte, "annee": None}
+    if len(annees) > 1:
+        return {"texte": texte, "court": f"{annees[0]}/{annees[-1]}", "annee": int(annees[0])}
+    abrege = {"vers": "v. ", "avant": "av. ", "après": "ap. "}.get(texte.split()[0].lower(), "")
+    return {"texte": texte, "court": abrege + annees[0], "annee": int(annees[0])}
+
+
 def parse_date(value):
     """Retourne {'texte': str complet FR, 'court': str pour la vignette, 'annee': int|None}."""
     if not value:
         return None
     v = value.strip().replace("@@", "@")
+    m = re.match(r"(BET|FROM)\s+(.+?)\s+(?:AND|TO)\s+(.+)$", v)
+    if m:  # intervalle : « entre 1789 et 1798 », « de 1789 à 1798 »
+        a, b = parse_date(m[2]), parse_date(m[3])
+        mots = ("entre", "et") if m[1] == "BET" else ("de", "à")
+        court = a["court"] if a["court"] == b["court"] else f"{a['court']}/{b['court']}"
+        ta, tb = (re.sub(r"^(?=\d{1,2} )", "le ", x["texte"]) for x in (a, b))
+        if m[1] == "FROM":
+            ta, tb = a["texte"], b["texte"]
+        return {"texte": f"{mots[0]} {ta} {mots[1]} {tb}", "court": court,
+                "annee": a["annee"] or b["annee"]}
     qual = None
     parts = v.split()
     if parts and parts[0] in QUALIFIERS:
@@ -140,6 +169,8 @@ def parse_date(value):
                 texte = f"{MONTHS_FR[MONTHS_EN[m[2]] - 1]} {annee}"
                 if m[1]:
                     texte = f"{int(m[1])} {texte}"
+        elif not qual:
+            return date_libre(v)
 
     court = str(annee) if annee else texte
     if qual:
@@ -410,7 +441,7 @@ def check(tree):
         return f"{p['given']} {p['surname']} ({p['id']})"
 
     def exact(s):  # année uniquement si la date n'est pas approximative
-        return None if re.match(r"(vers|avant|après)", s or "") else _year(s)
+        return None if re.match(r"(vers|avant|après|entre|de )", s or "") else _year(s)
 
     def walk(p):
         b, d = exact(p["date_naissance"]), exact(p["date_deces"])
