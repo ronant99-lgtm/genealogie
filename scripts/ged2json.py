@@ -179,7 +179,7 @@ def parse_date(value):
     return {"texte": texte, "court": court, "annee": annee}
 
 
-PAYS = {"FRA": "France", "DEU": "Allemagne", "BEL": "Belgique", "GBR": "Royaume-Uni",
+PAYS = {"FRA": "France", "DEU": "Allemagne", "BEL": "Belgique", "GBR": "Royaume-Uni", "UK": "Royaume-Uni",
         "CHE": "Suisse", "LUX": "Luxembourg", "NLD": "Pays-Bas", "USA": "États-Unis"}
 
 

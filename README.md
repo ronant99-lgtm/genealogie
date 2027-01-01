@@ -12,6 +12,18 @@ les anciennes adresses en `…/arbre-tanguy/` ne fonctionnent plus) :
 
 ## 🔎 Lire l'arbre
 
+Trois présentations, au choix en haut de la page :
+
+- **Arbre** : lecture génération par génération.
+- **Éventail** : 6 générations d'un coup d'œil ; « ? » signale un parent à rechercher, et le bilan
+  sous chaque anneau compte les ancêtres connus (ex. « Gén. 5 : 14/16 »).
+- **Liste** : tous les ancêtres, triables par colonne ; le champ de recherche filtre par nom, lieu ou métier.
+
+Le bouton **Imprimer** prépare l'arbre, l'éventail ou la liste sur pages A4 en paysage
+(choisir « Enregistrer au format PDF » pour obtenir un fichier).
+
+Dans l'arbre :
+
 - **Pastille dorée « + 12 »** : 12 ascendants à afficher ; un clic ouvre la génération suivante.
 - **Recherche** : par nom ou prénom, dans l'arbre affiché.
 - **Couleurs** : une par grand-parent. Un clic sur un nom de branche en bas affiche cette branche seule.

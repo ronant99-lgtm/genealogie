@@ -98,7 +98,18 @@ svg { width: 100%; height: 100%; }
 .collapse-btn.ferme text { fill: #1a1209; }
 
 /* ── Recherche ── */
-#recherche { position: relative; width: min(340px, 86vw); margin: 8px auto 0; }
+#outils { display: flex; gap: 10px; justify-content: center; align-items: center; margin-top: 8px; }
+#choix-vue { display: flex; flex-shrink: 0; }
+#choix-vue button {
+  padding: 6px 13px; cursor: pointer; font-family: 'EB Garamond', serif; font-size: 1rem;
+  background: rgba(60,42,24,.75); color: var(--sepia-xlight); border: 1px solid rgba(196,168,130,.55);
+}
+#choix-vue button + button { border-left: none; }
+#choix-vue button:first-child { border-radius: 16px 0 0 16px; }
+#choix-vue button:last-child  { border-radius: 0 16px 16px 0; }
+#choix-vue button:hover { color: #fff; }
+#choix-vue button[aria-pressed=true] { background: var(--gold); color: #1a1209; }
+#recherche { position: relative; width: 300px; min-width: 0; }
 #recherche input {
   width: 100%; padding: 6px 14px; border-radius: 16px; font-size: 16px;
   font-family: 'EB Garamond', serif; color: var(--parchment);
@@ -118,6 +129,76 @@ svg { width: 100%; height: 100%; }
 #resultats li.choisi, #resultats li[role=option]:hover { background: var(--sepia-xlight); }
 #resultats li.info { cursor: default; font-style: italic; color: #6b4f33; }
 
+/* ── Éventail ── */
+.secteur path { stroke-width: 1.5px; cursor: pointer; transition: filter .18s; }
+.secteur:hover path { filter: brightness(1.25); }
+.secteur.root path { stroke: var(--gold-light); stroke-width: 2.5px; }
+.secteur.implexe path { stroke-dasharray: 6 3; }
+.secteur.lignee path { stroke: var(--gold-light); stroke-width: 2.5px; }
+.secteur.active path { stroke: var(--gold-pale); stroke-width: 4px; stroke-dasharray: none; filter: brightness(1.2); }
+.manquant path { fill: rgba(196,168,130,.05); stroke: rgba(196,168,130,.45); stroke-dasharray: 3 4; }
+.manquant text { fill: var(--sepia-light); font-family: 'Playfair Display', serif; font-size: 16px; text-anchor: middle; dominant-baseline: central; }
+.bilan { fill: var(--sepia-xlight); font-family: 'Crimson Text', serif; font-style: italic; font-size: 13px; text-anchor: middle; }
+
+/* ── Liste ── */
+#liste {
+  position: absolute; inset: 0 0 92px 0; display: none; overflow: auto; cursor: default;
+  background: var(--parchment); color: var(--ink); font-family: 'EB Garamond', serif;
+}
+#liste.ouvert { display: block; }
+body.fiche #liste { right: var(--panel-w); }
+#liste .barre { display: flex; gap: 14px; align-items: center; padding: 8px 16px; font-size: 1rem; }
+#liste .barre label { display: none; }
+#liste select { font: inherit; font-size: 16px; padding: 5px 8px; border-radius: 4px; border: 1px solid var(--sepia-mid); background: #fff8ea; color: var(--ink); }
+table.ancetres { border-collapse: collapse; width: 100%; font-size: 1rem; }
+.ancetres th, .ancetres td { padding: 6px 12px; text-align: left; vertical-align: top; border-bottom: 1px solid rgba(122,92,62,.25); }
+.ancetres td.num, .ancetres th.num { white-space: nowrap; }
+.ancetres tbody tr { cursor: pointer; }
+.ancetres tbody tr:hover { background: var(--parchment-dim); }
+.ancetres tbody tr.active { background: #f0d480; }
+.ancetres .personne { font: inherit; color: inherit; background: none; border: none; text-align: left; cursor: pointer; padding: 0; }
+.ancetres .branche { white-space: nowrap; }
+.ancetres .puce { display: inline-block; width: 11px; height: 11px; border-radius: 3px; margin-right: 7px; }
+#liste th { position: sticky; top: 0; z-index: 2; background: var(--sepia-dark); padding: 0; }
+#liste th button { width: 100%; text-align: left; font: inherit; color: var(--parchment); background: none; border: none; padding: 8px 12px; cursor: pointer; white-space: nowrap; }
+#liste th button:hover { color: var(--gold-pale); }
+#liste .vide { padding: 24px 16px; font-style: italic; }
+.ancetres .resume { display: none; }
+
+/* ── Impression ── */
+#dlg-impression { margin: auto; max-width: min(460px, 92vw); border: none; border-radius: 8px; padding: 22px 24px; background: var(--parchment); color: var(--ink); font-family: 'EB Garamond', serif; font-size: 1.05rem; }
+#dlg-impression::backdrop { background: rgba(0,0,0,.6); }
+#dlg-impression h2 { font-family: 'Playfair Display', serif; font-size: 1.2rem; margin-bottom: 4px; }
+#dlg-impression label { display: flex; gap: 10px; padding: 9px 0; cursor: pointer; align-items: baseline; }
+#dlg-impression small { display: block; color: #6b4f33; font-size: .92rem; }
+#dlg-impression .astuce { margin: 8px 0 14px; color: #6b4f33; font-style: italic; font-size: .95rem; }
+#dlg-impression .actions { display: flex; gap: 10px; justify-content: flex-end; }
+#dlg-impression .actions button { min-height: 42px; padding: 0 18px; border-radius: 5px; font: inherit; cursor: pointer; border: 1px solid var(--sepia-mid); background: none; color: var(--ink); }
+#dlg-impression .actions .principal { background: var(--sepia-dark); color: var(--parchment); }
+#impression { display: none; }
+
+@page { size: A4 landscape; margin: 9mm; }
+@media print {
+  html, body { height: auto; overflow: visible; display: block; background: #fff !important; }
+  body > *:not(#impression) { display: none !important; }
+  #impression { display: block; color: #1a1209; font-family: 'EB Garamond', serif; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+  #impression h1 { font-family: 'Playfair Display', serif; font-size: 15pt; font-weight: 600; text-align: center; }
+  #impression .ss { text-align: center; font-size: 10pt; }
+  #impression .cles { display: flex; gap: 14pt; justify-content: center; font-size: 9pt; margin-top: 2pt; }
+  #impression .cles i { display: inline-block; width: 8pt; height: 8pt; border-radius: 2pt; margin-right: 4pt; }
+  #impression svg { display: block; width: 100%; height: 160mm; margin-top: 2mm; }
+  #impression .pied { font-size: 8pt; text-align: center; color: #555; margin-top: 1mm; }
+  #impression svg text { fill: #1a1209 !important; }
+  #impression .link { stroke-opacity: 1; }
+  #impression .node, #impression .secteur { filter: none; }
+  #impression .pastille { fill: #fff !important; stroke: #7a5c3e !important; }
+  #impression .manquant path { fill: #fff; stroke: #9a8468; }
+  #impression .ancetres { font-size: 9pt; margin-top: 3mm; }
+  #impression .ancetres th { border-bottom: 1pt solid #1a1209; }
+  #impression .ancetres th, #impression .ancetres td { padding: 2pt 5pt; }
+  #impression .ancetres tr { break-inside: avoid; }
+}
+
 /* ── Boutons de vue ── */
 #vue { position: absolute; left: 14px; bottom: 14px; z-index: 30; display: flex; gap: 6px; flex-wrap: wrap; max-width: calc(100% - 28px); }
 #vue button {
@@ -135,11 +216,10 @@ button:focus-visible, #resultats li:focus-visible { outline: 2px solid var(--gol
   width: var(--panel-w); height: 100vh;
   background: var(--parchment);
   border-left: 1px solid rgba(122,92,62,.5);
-  box-shadow: -12px 0 50px rgba(0,0,0,.55);
   transition: right .38s cubic-bezier(.4,0,.2,1);
   z-index: 200; display: flex; flex-direction: column; overflow: hidden;
 }
-#panel.open { right: 0; }
+#panel.open { right: 0; box-shadow: -12px 0 50px rgba(0,0,0,.55); }
 
 /* ── Panel top bar ── */
 #panel-bar {
@@ -335,6 +415,18 @@ body.fiche #legend { right:calc(var(--panel-w) + 14px); max-width:calc(100% - va
   #close-btn { width: 44px; height: 44px; color: var(--sepia-xlight); }
   .photo-area.vide { display: none; }
   .ef-input { font-size: 16px; }
+  header > div { width: 100%; min-width: 0; }
+  #outils { gap: 6px; }
+  #vue { gap: 5px; }
+  #vue button:not(.signe) { padding: 0 8px; }
+  #choix-vue button { padding: 8px 9px; }
+  #recherche { flex: 1; }
+  #resultats { left: auto; width: calc(100vw - 24px); }
+  #liste { bottom: 112px; }
+  #liste .barre label { display: flex; gap: 6px; align-items: center; margin-left: auto; }
+  #liste thead, #liste td:not(:first-child) { display: none; }
+  #liste td { padding: 10px 16px; }
+  #liste .resume { display: block; color: #6b4f33; font-size: .95rem; }
   .ml, .bio-body, .sec-body { font-size: 1.02rem; }
   .bio-body { text-align: left; }
   #export-btn { min-height: 44px; }
@@ -348,10 +440,15 @@ body.fiche #legend { right:calc(var(--panel-w) + 14px); max-width:calc(100% - va
     <h1 id="titre">Arbre Généalogique · Famille Tanguy</h1>
     <p id="sous-titre">Ascendants de Jean Gustave Marie Tanguy &middot; Kerpert, Côtes-du-Nord</p>
     <nav id="choix-arbre" aria-label="Choisir l'arbre"></nav>
+    <div id="outils">
+      <div id="choix-vue" role="group" aria-label="Présentation">
+        <button data-vue="arbre">Arbre</button><button data-vue="eventail">Éventail</button><button data-vue="liste">Liste</button>
+      </div>
     <div id="recherche">
       <input id="champ-recherche" type="search" placeholder="Rechercher un nom, un prénom…" autocomplete="off"
              role="combobox" aria-label="Rechercher un ancêtre" aria-expanded="false" aria-controls="resultats">
       <ul id="resultats" role="listbox" aria-label="Résultats"></ul>
+    </div>
     </div>
   </div>
 </header>
@@ -363,15 +460,29 @@ body.fiche #legend { right:calc(var(--panel-w) + 14px); max-width:calc(100% - va
   <div id="vue">
     <button class="signe" id="b-plus" aria-label="Agrandir" title="Agrandir">+</button>
     <button class="signe" id="b-moins" aria-label="Réduire" title="Réduire">−</button>
-    <button id="b-depart" title="Revenir à la personne de départ">⌂ Départ</button>
+    <button id="b-depart" title="Revenir à la personne de départ" aria-label="Revenir à la personne de départ">⌂<span class="long"> Départ</span></button>
     <button id="b-tout" title="Afficher toutes les générations">Tout déplier</button>
     <button id="b-sens"></button>
+    <button id="b-imprimer" title="Imprimer ou enregistrer en PDF" aria-label="Imprimer">🖨<span class="long"> Imprimer</span></button>
   </div>
+  <div id="liste"></div>
   <div id="legend">
     <div id="branches" role="group" aria-label="Branches"></div>
-    <p>Cliquer sur une case : fiche &nbsp;·&nbsp; pastille dorée : afficher les parents &nbsp;·&nbsp; case arrondie : femme &nbsp;·&nbsp; ∞ : ancêtre présent plusieurs fois</p>
+    <p id="aide"></p>
   </div>
 </div>
+
+<dialog id="dlg-impression" aria-labelledby="titre-impression">
+  <form method="dialog">
+    <h2 id="titre-impression">Imprimer</h2>
+    <p id="sujet-impression"></p>
+    <label><input type="radio" name="impr" value="arbre"><span>Arbre<small>5 générations, une page A4 en paysage</small></span></label>
+    <label><input type="radio" name="impr" value="eventail"><span>Éventail<small>6 générations, une page A4 en paysage</small></span></label>
+    <label><input type="radio" name="impr" value="liste"><span>Liste<small id="detail-liste"></small></span></label>
+    <p class="astuce">Pour obtenir un fichier à envoyer, choisissez « Enregistrer au format PDF » comme imprimante.</p>
+    <div class="actions"><button value="">Annuler</button><button class="principal" value="ok">Imprimer</button></div>
+  </form>
+</dialog>
 
 <!-- ── PANEL ── -->
 <div id="panel">
@@ -437,6 +548,8 @@ body.fiche #legend { right:calc(var(--panel-w) + 14px); max-width:calc(100% - va
   </div>
 </div><!-- /panel -->
 
+
+<div id="impression"></div>
 
 <script>
 // ─── DATA ───────────────────────────────────────────────────────────────
@@ -521,6 +634,9 @@ let base   = null;      // personne dont part l'arbre affiché (treeData par dé
 let racine = null;      // hiérarchie D3 affichée
 let actif  = null;      // personne mise en évidence
 
+let vue = 'arbre';      // 'arbre', 'eventail' ou 'liste'
+let papier = false;     // vrai pendant la préparation d'une impression
+
 // Sens de lecture, mémorisé d'une visite à l'autre
 let horizontal = true;
 try { horizontal = localStorage.getItem('sens-arbre') !== 'vertical'; } catch(e) { /* stockage indisponible */ }
@@ -528,6 +644,7 @@ try { horizontal = localStorage.getItem('sens-arbre') !== 'vertical'; } catch(e)
 // Dimensions : L × H d'une case, pas entre générations, écart entre cases.
 // « large » : case sur deux lignes, dates à droite (arbre horizontal sur grand écran).
 function gabarit() {
+  if (papier) return {L:236, H:50, pas:294, ecart:4, large:true};
   if (!horizontal)   return {L:158, H:72, pas:136, ecart:14, large:false};
   if (petitEcran())  return {L:150, H:72, pas:204, ecart:12, large:false};
   return {L:236, H:50, pas:294, ecart:9, large:true};
@@ -546,7 +663,8 @@ const prenom = d => (d.given || d.surname || '?').split(' ')[0];
 const COULEURS = ['#3987e5', '#008300', '#d55181', '#c98500'];
 const NEUTRE = '#c4a882';
 const couleur = d => COULEURS[d._branche] || NEUTRE;
-const fond = d => d._gen === 1 ? '#24402a' : d3.interpolateRgb('#1c150c', couleur(d))(.27);
+const fond = d => papier ? d3.interpolateRgb('#ffffff', couleur(d))(d._gen === 1 ? .35 : .16)
+  : d._gen === 1 ? '#24402a' : d3.interpolateRgb('#1c150c', couleur(d))(.27);
 let branches = [];
 
 // À appeler après chaque chargement : numérote les générations et les branches
@@ -606,6 +724,9 @@ const taille = () => ({W: conteneur.clientWidth, H: conteneur.clientHeight});
 function vueDepart() {
   actif = null;
   majChemin();
+  majBoutons();     // fixe la hauteur de la légende, dont dépend le cadrage
+  if (vue === 'eventail') return departEventail();
+  if (vue === 'liste') { buildTree(); zoneListe.scrollTop = 0; return; }
   const petit = petitEcran(), {W, H} = taille();
   const haut = horizontal ? 42 : 34, marge = petit ? 12 : 24;
   const bas = H - document.getElementById('legend').offsetTop + 10;   // hauteur prise par la légende et les boutons
@@ -658,6 +779,8 @@ function largeurLibre() {
 }
 
 function centrerSur(data) {
+  if (vue === 'eventail') return centrerSecteur(data);
+  if (vue === 'liste') { zoneListe.querySelector('tr.active')?.scrollIntoView({block: 'center'}); return; }
   const n = racine.descendants().find(d => d.data === data);
   if (!n) return;
   const k = Math.max(1, d3.zoomTransform(svg.node()).k), [x, y] = coin(n);
@@ -667,10 +790,13 @@ function centrerSur(data) {
 // Met une personne en évidence, avec la lignée qui la relie au départ
 function marquer(data) {
   actif = data;
-  const n = actif && racine.descendants().find(d => d.data === actif);
-  const lignee = new Set(n ? n.ancestors() : []);
+  const lignee = new Set(actif && cheminVers(actif, base) || []);
   g.selectAll('.node').classed('active', d => d.data === actif);
-  g.selectAll('.link').classed('lignee', d => lignee.has(d.target));
+  g.selectAll('.link').classed('lignee', d => lignee.has(d.target.data));
+  // un secteur mis en évidence passe devant ses voisins
+  g.selectAll('.secteur').classed('active', d => d.data === actif).classed('lignee', d => lignee.has(d.data))
+    .filter(d => lignee.has(d.data)).raise().filter(d => d.data === actif).raise();
+  zoneListe.querySelectorAll('tbody tr').forEach(tr => tr.classList.toggle('active', !!actif && tr.dataset.id === actif.id));
 }
 
 // Déplie ou replie une personne sans que sa case bouge à l'écran
@@ -688,7 +814,7 @@ function basculer(d) {
 }
 
 function placerGenerations() {
-  if (!racine) return;
+  if (!racine || vue !== 'arbre') return;
   const t = d3.zoomTransform(svg.node());
   const reperes = calqueGen.selectAll('.gen');
   if (horizontal) {
@@ -718,10 +844,19 @@ function ajuster(el, texte, max) {
   }
 }
 
+// Redessine la vue courante sans changer le cadrage
 function buildTree() {
-  const root = racine = disposer();
   g.selectAll('*').remove();
   calqueGen.selectAll('*').remove();
+  if (vue === 'arbre') dessinerArbre();
+  else if (vue === 'eventail') dessinerEventail();
+  else dessinerListe();
+  majBoutons();
+  marquer(actif);
+}
+
+function dessinerArbre() {
+  const root = racine = disposer();
 
   // Repères de génération, comptés depuis la personne de départ de l'arbre complet
   const reperes = calqueGen.selectAll('.gen').data(d3.range(root.height + 1)).enter().append('g').attr('class','gen');
@@ -796,13 +931,259 @@ function buildTree() {
     btn.append('title').text(ferme ? `Afficher les parents (${n} ascendants connus)` : 'Replier');
   });
 
-  document.getElementById('b-tout').textContent = resteFerme(base) ? 'Tout déplier' : 'Replier';
-  const sens = document.getElementById('b-sens');
+  placerGenerations();
+}
+
+const AIDES = {
+  arbre: 'Cliquer sur une case : fiche &nbsp;·&nbsp; pastille dorée : afficher les parents &nbsp;·&nbsp; case arrondie : femme &nbsp;·&nbsp; ∞ : ancêtre présent plusieurs fois',
+  eventail: 'Cliquer sur un secteur : fiche &nbsp;·&nbsp; « ? » : parent à rechercher &nbsp;·&nbsp; pastille : ascendants au-delà',
+  liste: 'Cliquer sur une ligne : fiche &nbsp;·&nbsp; sur un titre de colonne : trier &nbsp;·&nbsp; ∞ : ancêtre présent plusieurs fois'
+};
+
+function majBoutons() {
+  const montrer = (id, oui) => { document.getElementById(id).style.display = oui ? '' : 'none'; };
+  const tout = document.getElementById('b-tout'), sens = document.getElementById('b-sens');
+  montrer('b-plus', vue !== 'liste'); montrer('b-moins', vue !== 'liste');
+  montrer('b-sens', vue === 'arbre');
+  montrer('b-tout', vue === 'arbre' || (vue === 'eventail' && profondeur(base) > GEN_EVENTAIL));
+  if (vue === 'arbre') { tout.textContent = resteFerme(base) ? 'Tout déplier' : 'Replier'; tout.title = 'Afficher toutes les générations'; }
+  else { tout.textContent = `${eventailLarge ? GEN_EVENTAIL : GEN_EVENTAIL_MAX} générations`; tout.title = "Changer l'étendue de l'éventail"; }
   sens.innerHTML = horizontal ? '↕<span class="long"> Vue verticale</span>' : '↔<span class="long"> Vue horizontale</span>';
   sens.title = horizontal ? 'Passer en vue verticale' : 'Passer en vue horizontale';
   sens.setAttribute('aria-label', sens.title);
-  marquer(actif);
-  placerGenerations();
+  document.getElementById('aide').innerHTML = AIDES[vue];
+  zoneListe.classList.toggle('ouvert', vue === 'liste');
+  document.querySelectorAll('#choix-vue button').forEach(b => b.setAttribute('aria-pressed', b.dataset.vue === vue));
+  champ.placeholder = vue === 'liste' ? 'Filtrer : nom, lieu, métier…' : 'Rechercher un nom…';
+}
+
+function changerVue(v) {
+  vue = v;
+  champ.value = ''; fermerListe();
+  closePanel();
+  vueDepart();
+}
+document.querySelectorAll('#choix-vue button').forEach(b => b.addEventListener('click', () => changerVue(b.dataset.vue)));
+
+// ─── ÉVENTAIL ────────────────────────────────────────────────────────────
+const GEN_EVENTAIL = 6, GEN_EVENTAIL_MAX = 8;
+let eventailLarge = false;
+let secteurs = [];
+const profondeur = d => 1 + Math.max(0, ...(d.children || []).map(profondeur));
+// Rayon extérieur de chaque génération : centre, deux anneaux de texte courbé, puis texte rayonnant
+const rayon = gen => gen < 1 ? 0 : gen === 1 ? 92 : gen <= 3 ? 92 + 74 * (gen - 1) : 240 + 128 * (gen - 3);
+const nbGenEventail = () => papier ? Math.max(3, Math.min(GEN_EVENTAIL, profondeur(base) + 1))
+  : Math.max(3, Math.min(eventailLarge ? GEN_EVENTAIL_MAX : GEN_EVENTAIL, profondeur(base) + 1));
+
+// Place du père (0) et de la mère (1), même quand un seul des deux est connu
+function parents(d) {
+  const p = [null, null];
+  (d.children || []).forEach((c, i) => { const k = c.gender === 'F' ? 1 : c.gender === 'M' ? 0 : i; p[p[k] ? 1 - k : k] = c; });
+  return p;
+}
+
+function dessinerEventail() {
+  const N = nbGenEventail();
+  secteurs = [];
+  const manquants = [], connus = Array(N + 1).fill(0);
+  (function aller(d, gen, a0, a1) {
+    secteurs.push({data: d, gen, a0, a1});
+    connus[gen]++;
+    if (gen === N) return;
+    const am = (a0 + a1) / 2;
+    parents(d).forEach((p, k) => {
+      const [b0, b1] = k ? [am, a1] : [a0, am];
+      if (p) aller(p, gen + 1, b0, b1); else manquants.push({de: d, k, gen: gen + 1, a0: b0, a1: b1});
+    });
+  })(base, 1, -Math.PI/2, Math.PI/2);
+
+  const arc = d3.arc().innerRadius(d => rayon(d.gen - 1)).outerRadius(d => rayon(d.gen))
+    .startAngle(d => d.a0).endAngle(d => d.a1);
+
+  const vides = g.selectAll('.manquant').data(manquants).enter().append('g').attr('class','manquant');
+  vides.append('path').attr('d', arc);
+  vides.append('text').attr('transform', d => `translate(${arc.centroid(d)})`).text('?');
+  vides.append('title').text(d => `${d.k ? 'Mère' : 'Père'} de ${nomComplet(d.de)} : à rechercher`);
+
+  const se = g.selectAll('.secteur').data(secteurs).enter().append('g')
+    .attr('class', d => `secteur node${d.gen === 1 ? ' root' : ''}${d.data.implexe ? ' implexe' : ''}`)
+    .on('click', (ev, d) => { ev.stopPropagation(); openPanel(d.data); marquer(d.data); });
+  se.append('path').attr('d', arc).attr('fill', d => fond(d.data)).attr('stroke', d => couleur(d.data));
+  se.each(function(d) {
+    const p = d.data, r0 = rayon(d.gen - 1), r1 = rayon(d.gen), rm = (r0 + r1) / 2, am = (d.a0 + d.a1) / 2;
+    const dates = !p.born && !p.died ? 'dates inconnues' : `${p.born||'?'} – ${p.died||'?'}`;
+    const deg = am * 180 / Math.PI, arcLong = rm * (d.a1 - d.a0);
+    const e = d3.select(this).append('g');
+    let lignes, max;
+    if (d.gen === 1) {
+      e.attr('transform', 'translate(0,-36)');
+      lignes = ['lname','fname','years']; max = 140;
+    } else {
+      const droit = d.gen <= 3 ? deg : deg < 0 ? deg + 90 : deg - 90;   // toujours à l'endroit
+      e.attr('transform', `translate(${rm*Math.sin(am)},${-rm*Math.cos(am)}) rotate(${droit})`);
+      max = d.gen <= 3 ? r0 * (d.a1 - d.a0) * .92 : r1 - r0 - 12;
+      lignes = d.gen <= 3 || arcLong > 50 ? ['lname','fname','years'] : arcLong > 30 ? ['lname','fname'] : ['court'];
+    }
+    const textes = {lname: p.surname || '?', fname: p.given || '', years: dates, court: `${p.surname || '?'} ${prenom(p)}`};
+    lignes.forEach((c, i) => ajuster(e.append('text').attr('class', c === 'court' ? 'fname' : c)
+      .attr('y', (i - (lignes.length - 1)/2) * (lignes.length === 2 ? 14 : 17) + 5).node(), textes[c], max));
+    d3.select(this).append('title').text(`${nomComplet(p)} (${dates})` + (p.implexe ? ` — apparaît ${p.implexe} fois dans l'arbre` : ''));
+  });
+
+  // Ascendants connus au-delà du dernier anneau
+  const suite = g.selectAll('.suite').data(secteurs.filter(d => d.gen === N && (d.data.children || []).length)).enter()
+    .append('g').attr('class','suite collapse-btn ferme')
+    .attr('transform', d => { const a = (d.a0 + d.a1)/2, r = rayon(N) + 27, deg = a*180/Math.PI;
+      return `translate(${r*Math.sin(a)},${-r*Math.cos(a)}) rotate(${deg < 0 ? deg + 90 : deg - 90})`; })
+    .on('click', (ev, d) => { ev.stopPropagation(); partirDe(d.data); });
+  suite.append('rect').attr('class','pastille').attr('x',-22).attr('y',-10).attr('width',44).attr('height',20).attr('rx',10);
+  suite.append('text').text(d => `+ ${ascendants(d.data)}`);
+  suite.append('title').text(d => `${ascendants(d.data)} ascendants de plus : afficher l'éventail de ${nomComplet(d.data)}`);
+
+  // Bilan sous chaque anneau : personnes connues / possibles
+  g.selectAll('.bilan').data(d3.range(2, N + 1)).enter().append('text').attr('class','bilan')
+    .attr('x', n => -(rayon(n-1) + rayon(n))/2).attr('y', 18)
+    .text(n => `Gén. ${base._gen + n - 1} : ${connus[n]}/${2**(n-1)}`);
+}
+
+function departEventail() {
+  buildTree();
+  const {W, H} = taille(), N = nbGenEventail();
+  const bas = H - document.getElementById('legend').offsetTop + 32, R = rayon(N) + 54;
+  const k = Math.max(.72, Math.min(1.3, (W - 24) / (2*R), (H - bas - 8) / R));
+  svg.call(zoom.transform, d3.zoomIdentity.translate(W/2, H - bas).scale(k));
+}
+
+function centrerSecteur(data) {
+  const d = secteurs.find(x => x.data === data);
+  if (!d) return;
+  const r = (rayon(d.gen - 1) + rayon(d.gen)) / 2, a = (d.a0 + d.a1) / 2;
+  const k = Math.max(1, d3.zoomTransform(svg.node()).k), {H} = taille();
+  svg.call(zoom.transform, d3.zoomIdentity.translate(largeurLibre()/2 - r*Math.sin(a)*k, H/2 + r*Math.cos(a)*k).scale(k));
+}
+
+// ─── LISTE ───────────────────────────────────────────────────────────────
+const zoneListe = document.getElementById('liste');
+const MOIS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+// Date triable : « avant 1829 » se range juste avant 1829, « après 1898 » juste après
+function cleDate(texte, court) {
+  const m = /(\d{1,2}) ([a-zéû]+) (\d{3,4})/.exec(texte || ''), an = /\d{3,4}/.exec(court || texte || '');
+  if (!an) return null;
+  if (/^av\./.test(court)) return +an[0] - .001;
+  if (/^ap\./.test(court)) return +an[0] + .999;
+  return m && MOIS.includes(m[2]) && m[3] === an[0] ? +m[3] + (MOIS.indexOf(m[2]) * 31 + +m[1]) / 400 : +an[0];
+}
+const COLONNES = [
+  {id:'nom',   titre:'Nom',       cle: p => simplifier(`${(p.surname || '').replace(/^[^\p{L}]+/u, '') || 'zzz'} ${p.given}`)},
+  {id:'naiss', titre:'Naissance', cle: p => cleDate(p.date_naissance, p.born)},
+  {id:'lieun', titre:'Lieu de naissance', cle: p => simplifier(p.lieu_naissance) || null},
+  {id:'dec',   titre:'Décès',     cle: p => cleDate(p.date_deces, p.died)},
+  {id:'lieud', titre:'Lieu de décès', cle: p => simplifier(p.lieu_deces) || null},
+  {id:'prof',  titre:'Profession', cle: p => simplifier(p.profession) || null},
+  {id:'gen',   titre:'Branche',   cle: p => (p._branche ?? -1) * 100 + p._gen},
+  {id:'num',   titre:'Gén.',      cle: p => p._gen},
+];
+let tri = {id: 'nom', sens: 1};
+
+// Chaque personne une seule fois, à sa première apparition
+function personnes() {
+  const vus = new Map();
+  (function aller(d) { if (!vus.has(d.id)) vus.set(d.id, d); (d.children || []).forEach(aller); })(base);
+  return [...vus.values()];
+}
+
+function trier(l) {
+  const col = COLONNES.find(c => c.id === tri.id), nom = COLONNES[0].cle;
+  return l.map(p => [col.cle(p), nom(p), p]).sort((a, b) =>
+    a[0] === null || b[0] === null ? (a[0] === null) - (b[0] === null) || a[1].localeCompare(b[1])   // inconnus à la fin
+      : (typeof a[0] === 'string' ? a[0].localeCompare(b[0]) : a[0] - b[0]) * tri.sens || a[1].localeCompare(b[1])).map(x => x[2]);
+}
+
+function tableau(l, boutons) {
+  const colonnes = COLONNES.filter(c => c.id !== 'prof' || personnes().some(p => p.profession));
+  const nomBranche = p => p._branche === null ? '' : branches[p._branche].surname || '?';
+  const cellule = {
+    nom: p => `<button class="personne"><strong>${esc(p.surname || '?')}</strong> ${esc(p.given)}${p.implexe ? ' ∞' : ''}</button>` +
+      `<span class="resume">${!p.born && !p.died ? 'dates inconnues' : esc(`${p.born || '?'} – ${p.died || '?'}`)}${p.lieu_naissance ? ' · ' + esc(p.lieu_naissance) : ''} · gén. ${p._gen}</span>`,
+    naiss: p => esc(p.date_naissance || ''), lieun: p => esc(p.lieu_naissance), dec: p => esc(p.date_deces || ''), lieud: p => esc(p.lieu_deces),
+    prof: p => esc(p.profession), num: p => p._gen,
+    gen: p => p._branche === null ? '' : `<span class="branche"><span class="puce" style="background:${couleur(p)}"></span>${esc(nomBranche(p))}</span>`
+  };
+  return `<table class="ancetres"><thead><tr>` + colonnes.map(c => boutons
+      ? `<th aria-sort="${tri.id === c.id ? (tri.sens > 0 ? 'ascending' : 'descending') : 'none'}"><button data-col="${c.id}">${c.titre}${tri.id === c.id ? (tri.sens > 0 ? ' ▲' : ' ▼') : ''}</button></th>`
+      : `<th>${c.titre}</th>`).join('') + '</tr></thead><tbody>' +
+    l.map(p => `<tr data-id="${esc(p.id)}">${colonnes.map(c => `<td>${cellule[c.id](p)}</td>`).join('')}</tr>`).join('') + '</tbody></table>';
+}
+
+let listeAffichee = [];
+function dessinerListe() {
+  const mots = simplifier(champ.value).split(/\s+/).filter(Boolean), tous = personnes();
+  listeAffichee = trier(tous.filter(p => {
+    const t = simplifier([p.given, p.surname, p.lieu_naissance, p.lieu_deces, p.profession].join(' '));
+    return mots.every(m => t.includes(m));
+  }));
+  zoneListe.innerHTML = `<div class="barre"><span aria-live="polite">${mots.length ? `${listeAffichee.length} sur ${tous.length} ancêtres` : `${tous.length} personnes`}</span>` +
+    `<label>Trier par <select>${COLONNES.filter(c => c.id !== 'prof' || tous.some(p => p.profession)).map(c =>
+      `<option value="${c.id}"${c.id === tri.id ? ' selected' : ''}>${c.id === 'num' ? 'Génération' : c.titre}</option>`).join('')}</select></label></div>` +
+    (listeAffichee.length ? tableau(listeAffichee, true) : '<p class="vide">Aucune personne ne correspond à ce filtre.</p>');
+}
+zoneListe.addEventListener('click', e => {
+  const col = e.target.closest('th button'), tr = e.target.closest('tbody tr');
+  if (col) {
+    tri = {id: col.dataset.col, sens: tri.id === col.dataset.col ? -tri.sens : 1};
+    buildTree();
+    zoneListe.querySelector(`[data-col=${tri.id}]`).focus();
+  } else if (tr) {
+    const p = listeAffichee.find(x => x.id === tr.dataset.id);
+    openPanel(p); marquer(p);
+  }
+});
+zoneListe.addEventListener('change', e => { if (e.target.matches('select')) { tri = {id: e.target.value, sens: 1}; buildTree(); } });
+
+// ─── IMPRESSION ──────────────────────────────────────────────────────────
+const dlg = document.getElementById('dlg-impression'), zoneImpr = document.getElementById('impression');
+document.getElementById('b-imprimer').addEventListener('click', () => {
+  document.getElementById('sujet-impression').textContent = `Ascendants de ${nomComplet(base)}`;
+  document.getElementById('detail-liste').textContent = `${personnes().length} personnes, dans l'ordre choisi dans la liste, sur plusieurs pages`;
+  dlg.querySelector(`[value=${vue}]`).checked = true;
+  dlg.returnValue = '';
+  dlg.showModal();
+});
+dlg.addEventListener('close', () => {
+  if (dlg.returnValue !== 'ok') return;
+  preparerImpression(dlg.querySelector('[name=impr]:checked').value);
+  window.print();
+});
+
+// Compose la page en couleurs claires, puis remet l'écran comme il était
+function preparerImpression(quoi) {
+  const date = new Date().toLocaleDateString('fr-FR', {day:'numeric', month:'long', year:'numeric'}).replace(/^1 /, '1er ');
+  const cles = branches.filter(b => base._gen < 3 && cheminVers(b, base)).map(b => `<span><i style="background:${couleur(b)}"></i>${esc(nomComplet(b))}</span>`).join('');
+  zoneImpr.innerHTML = `<h1>Ascendants de ${esc(nomComplet(base))}</h1>` +
+    `<p class="ss">${esc(arbre ? arbre.titre : '')} · état au ${date}</p><div class="cles">${cles}</div>`;
+  if (quoi === 'liste') {
+    zoneImpr.insertAdjacentHTML('beforeend', tableau(trier(personnes()), false));
+    return;
+  }
+  const avant = {vue, horizontal, actif, fermes: new Map()};
+  forEachNode(base, n => avant.fermes.set(n, n._ferme));
+  papier = true; vue = quoi; horizontal = true; actif = null;
+  if (quoi === 'arbre') replierApres(5);
+  buildTree();
+  const b = g.node().getBBox(), copie = g.node().cloneNode(true);
+  copie.removeAttribute('transform');
+  copie.querySelectorAll('.collapse-btn:not(.ferme), title').forEach(e => e.remove());
+  const page = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
+  page.setAttribute('viewBox', `${b.x - 4} ${b.y - 4} ${b.width + 8} ${b.height + 8}`);
+  page.append(copie);
+  zoneImpr.append(page);
+  zoneImpr.insertAdjacentHTML('beforeend', `<p class="pied">${quoi === 'arbre'
+    ? 'Case arrondie : femme · pointillé et ∞ : ancêtre présent plusieurs fois · « + 12 » : ascendants connus au-delà'
+    : '« ? » : parent à rechercher · pointillé : ancêtre présent plusieurs fois · « + 12 » : ascendants connus au-delà'} · ${esc(location.host + location.pathname)}</p>`);
+  papier = false;
+  ({vue, horizontal, actif} = avant);
+  avant.fermes.forEach((f, n) => { n._ferme = f; });
+  buildTree();
 }
 
 const resteFerme = d => d._ferme || (d.children || []).some(resteFerme);
@@ -811,6 +1192,7 @@ document.getElementById('b-plus').addEventListener('click', () => svg.transition
 document.getElementById('b-moins').addEventListener('click', () => svg.transition().duration(200).call(zoom.scaleBy, 1/1.3));
 document.getElementById('b-depart').addEventListener('click', () => partirDe(treeData));
 document.getElementById('b-tout').addEventListener('click', () => {
+  if (vue === 'eventail') { eventailLarge = !eventailLarge; closePanel(); vueDepart(); return; }
   if (!resteFerme(base)) { closePanel(); vueDepart(); return; }
   forEachNode(base, n => { n._ferme = false; });
   const t = d3.zoomTransform(svg.node()), [ax, ay] = coin(racine);
@@ -834,6 +1216,7 @@ const MAX_RESULTATS = 30;
 let trouves = [], choisi = -1;
 
 function chercher() {
+  if (vue === 'liste') { buildTree(); zoneListe.scrollTop = 0; return; }
   const mots = simplifier(champ.value).split(/\s+/).filter(Boolean);
   trouves = []; choisi = -1;
   if (!mots.length || !treeData) return fermerListe();
@@ -883,10 +1266,15 @@ function allerA(data) {
     vueDepart();
     suite = cheminVers(data, base);
   }
-  suite.slice(0, -1).forEach(d => { d._ferme = false; });
+  if (vue === 'eventail' && suite.length > nbGenEventail()) {   // au-delà du dernier anneau : on rapproche le centre
+    base = suite[suite.length - 4];
+    vueDepart();
+  }
+  if (vue === 'arbre') suite.slice(0, -1).forEach(d => { d._ferme = false; });
+  if (vue === 'liste') champ.value = '';
   actif = data;
   buildTree();
-  if (petitEcran()) closePanel(); else openPanel(data);   // au téléphone, la fiche cacherait l'arbre
+  if (petitEcran() && vue !== 'liste') closePanel(); else openPanel(data);   // au téléphone, la fiche cacherait l'arbre
   centrerSur(data);
 }
 
@@ -901,7 +1289,7 @@ champ.addEventListener('input', chercher);
 champ.addEventListener('focus', () => { if (champ.value) chercher(); });
 champ.addEventListener('blur', () => setTimeout(fermerListe, 150));
 champ.addEventListener('keydown', e => {
-  if (e.key === 'Escape') { champ.value = ''; fermerListe(); champ.blur(); }
+  if (e.key === 'Escape') { champ.value = ''; fermerListe(); if (vue === 'liste') buildTree(); champ.blur(); }
   if (!trouves.length || !liste.classList.contains('ouvert')) return;
   if (e.key === 'ArrowDown') { e.preventDefault(); surligner((choisi + 1) % trouves.length); }
   if (e.key === 'ArrowUp')   { e.preventDefault(); surligner((choisi - 1 + trouves.length) % trouves.length); }
@@ -1016,8 +1404,12 @@ function afficherLien(d) {
       }
     });
   }
-  if (d !== base && (d.children || []).length) {
-    const b = ajouter(corps, 'button', `Afficher l'arbre à partir de ${prenom(d)}`);
+  if (vue === 'liste') {
+    const b = ajouter(corps, 'button', "Situer dans l'arbre");
+    b.id = 'b-centrer';
+    b.onclick = () => { changerVue('arbre'); allerA(d); };
+  } else if (d !== base && (d.children || []).length) {
+    const b = ajouter(corps, 'button', `Afficher ${vue === 'eventail' ? "l'éventail" : "l'arbre"} à partir de ${prenom(d)}`);
     b.id = 'b-centrer';
     b.onclick = () => partirDe(d);
   }
