@@ -72,26 +72,63 @@ header p {
 #tree-container:active { cursor: grabbing; }
 svg { width: 100%; height: 100%; }
 
-.link { fill: none; stroke: var(--sepia-mid); stroke-width: 1.4px; stroke-opacity: .38; }
-.gen-line { stroke: rgba(196,168,130,.07); stroke-width: 1px; stroke-dasharray: 3 8; }
-.gen-label { font-family: 'Crimson Text', serif; font-style: italic; fill: rgba(196,168,130,.2); font-size: 10px; letter-spacing: .1em; }
+.link { fill: none; stroke: #b08d63; stroke-width: 1.8px; stroke-opacity: .75; }
+.gen-line { stroke: rgba(196,168,130,.16); stroke-width: 1px; stroke-dasharray: 3 8; }
+.gen-label text { font-family: 'Crimson Text', serif; font-style: italic; fill: var(--sepia-xlight); font-size: 14px; dominant-baseline: central; }
+.gen-label rect { fill: rgba(20,15,8,.85); }
+#calque-gen { pointer-events: none; }
 
 .node { cursor: pointer; }
 .node rect { stroke-width: 1.5px; transition: filter .18s, stroke .18s; }
-.node.male   rect { fill: var(--node-m); stroke: #4a6070; }
-.node.female rect { fill: var(--node-f); stroke: #6a4060; }
-.node.root   rect { fill: var(--node-root); stroke: var(--gold); stroke-width: 2px; }
-.node:hover  rect { filter: brightness(1.5); stroke: var(--gold-light) !important; }
-.node.active rect { stroke: var(--gold) !important; stroke-width: 2px; filter: brightness(1.35); }
+.node.male   rect { fill: #213a50; stroke: #7d9db5; }
+.node.female rect { fill: #472a3c; stroke: #b58299; }
+.node.root   rect { fill: #24402a; stroke: var(--gold-light); stroke-width: 2.5px; }
+.node:hover  rect { filter: brightness(1.25); stroke: var(--gold-light) !important; }
+.node.active rect { stroke: var(--gold-pale) !important; stroke-width: 3.5px; stroke-dasharray: none !important; filter: brightness(1.2); }
 
-.node .lname { fill: var(--sepia-xlight); font-family: 'Playfair Display', serif; font-size: 9.5px; text-anchor: middle; pointer-events: none; }
-.node .fname { fill: rgba(242,232,213,.65); font-family: 'Crimson Text', serif; font-style: italic; font-size: 8.5px; text-anchor: middle; pointer-events: none; }
-.node .years { fill: var(--sepia-light); font-family: 'Crimson Text', serif; font-style: italic; font-size: 8px; text-anchor: middle; pointer-events: none; }
+.node text { text-anchor: middle; pointer-events: none; }
+.node .lname { fill: #fbf3e2; font-family: 'Playfair Display', serif; font-weight: 600; font-size: 15px; }
+.node .fname { fill: #f2e8d5; font-family: 'Crimson Text', serif; font-size: 15px; }
+.node .years { fill: #e6cfa8; font-family: 'Crimson Text', serif; font-size: 14px; }
 
 .collapse-btn { cursor: pointer; }
-.collapse-btn circle { fill: #1e150a; stroke: var(--sepia-mid); stroke-width: 1.2px; }
-.collapse-btn:hover circle { fill: var(--sepia-dark); }
-.collapse-btn text { fill: var(--sepia-light); font-size: 10px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.collapse-btn rect.pastille { fill: #2a1e10; stroke: var(--sepia-light); stroke-width: 1.2px; stroke-dasharray: none !important; }
+.collapse-btn.ferme rect.pastille { fill: var(--gold); stroke: var(--gold-light) !important; }
+.collapse-btn:hover rect.pastille { filter: brightness(1.25); }
+.collapse-btn text { fill: var(--sepia-xlight); font-family: 'EB Garamond', serif; font-weight: 500; font-size: 14px; text-anchor: middle; dominant-baseline: central; pointer-events: none; }
+.collapse-btn.ferme text { fill: #1a1209; }
+
+/* ── Recherche ── */
+#recherche { position: relative; width: min(340px, 86vw); margin: 8px auto 0; }
+#recherche input {
+  width: 100%; padding: 6px 14px; border-radius: 16px; font-size: 16px;
+  font-family: 'EB Garamond', serif; color: var(--parchment);
+  background: rgba(60,42,24,.75); border: 1px solid rgba(196,168,130,.55); outline: none;
+}
+#recherche input::placeholder { color: var(--sepia-light); }
+#recherche input:focus { border-color: var(--gold-light); }
+#resultats {
+  position: absolute; left: 0; right: 0; top: calc(100% + 4px); display: none;
+  max-height: min(50vh, 380px); overflow-y: auto; list-style: none;
+  background: var(--parchment); border-radius: 6px; box-shadow: 0 10px 40px rgba(0,0,0,.6);
+}
+#resultats.ouvert { display: block; }
+#resultats li { padding: 8px 14px; cursor: pointer; font-family: 'EB Garamond', serif; font-size: 1rem; color: var(--ink); line-height: 1.3; }
+#resultats li + li { border-top: 1px solid rgba(122,92,62,.2); }
+#resultats li small { display: block; color: #6b4f33; font-size: .88rem; }
+#resultats li.choisi, #resultats li[role=option]:hover { background: var(--sepia-xlight); }
+#resultats li.info { cursor: default; font-style: italic; color: #6b4f33; }
+
+/* ── Boutons de vue ── */
+#vue { position: absolute; left: 14px; bottom: 14px; z-index: 30; display: flex; gap: 6px; flex-wrap: wrap; max-width: calc(100% - 28px); }
+#vue button {
+  min-width: 44px; height: 44px; padding: 0 12px; border-radius: 8px; cursor: pointer;
+  background: rgba(42,30,16,.95); color: var(--sepia-xlight); border: 1px solid rgba(196,168,130,.55);
+  font-family: 'EB Garamond', serif; font-size: 1rem;
+}
+#vue button.signe { font-size: 1.5rem; line-height: 1; padding: 0; }
+#vue button:hover { border-color: var(--gold-light); color: #fff; }
+button:focus-visible, #resultats li:focus-visible { outline: 2px solid var(--gold-pale); outline-offset: 2px; }
 
 /* ── Side panel shell ── */
 #panel {
@@ -207,8 +244,8 @@ details.union-notes { margin:4px 0 10px; }
 details.union-notes summary { cursor:pointer; font-style:italic; font-size:.85rem; color:var(--sepia-mid); }
 details.union-notes p { margin:.3em 0; font-size:.9rem; line-height:1.5; }
 .implexe-badge { margin:12px 22px 0; padding:8px 10px; font-family:'Crimson Text',serif; font-size:.88rem; line-height:1.45; color:var(--sepia-dark); background:rgba(184,134,11,.12); border:1px dashed var(--gold); border-radius:3px; }
-.node.implexe rect { stroke: var(--gold) !important; stroke-dasharray: 4 3; }
-.node .implexe-mark { fill: var(--gold-light); font-size: 10px; text-anchor: end; pointer-events: none; }
+.node.implexe > rect { stroke: var(--gold-light) !important; stroke-dasharray: 5 3; }
+.node .implexe-mark { fill: var(--gold-pale); font-size: 16px; text-anchor: end; pointer-events: none; }
 
 /* Export bar */
 #export-bar {
@@ -230,11 +267,11 @@ details.union-notes p { margin:.3em 0; font-size:.9rem; line-height:1.5; }
 
 /* Legend */
 #legend {
-  position:fixed; bottom:14px; left:14px;
-  background:rgba(20,15,8,.88); color:var(--sepia-light);
+  position:absolute; bottom:14px; right:14px; max-width:46%;
+  background:rgba(20,15,8,.88); color:var(--sepia-xlight);
   font-family:'Crimson Text',serif; font-style:italic;
-  font-size:.75rem; padding:7px 13px; border-radius:5px;
-  border:1px solid rgba(196,168,130,.15); pointer-events:none; line-height:1.65;
+  font-size:.9rem; padding:6px 13px; border-radius:5px;
+  border:1px solid rgba(196,168,130,.25); pointer-events:none; line-height:1.45;
 }
 
 /* Unsaved dot */
@@ -244,6 +281,25 @@ details.union-notes p { margin:.3em 0; font-size:.9rem; line-height:1.5; }
   animation: pulse 1.5s ease-in-out infinite;
 }
 @keyframes pulse { 0%,100%{opacity:1} 50%{opacity:.3} }
+
+/* ── Téléphone ── */
+@media (max-width: 700px) {
+  :root { --panel-w: 100vw; }
+  header { padding: 8px 12px 6px; }
+  header h1 { font-size: 1.05rem; letter-spacing: .06em; text-align: center; }
+  header p { font-size: .85rem; letter-spacing: 0; }
+  #choix-arbre button { font-size: .95rem; padding: 6px 14px; border-radius: 18px; }
+  #legend { display: none; }
+  #panel { height: 100dvh; border-left: none; }
+  #panel-bar { padding: 6px 8px 6px 14px; }
+  .bar-btn { padding: 9px 14px; font-size: .95rem; }
+  #close-btn { width: 44px; height: 44px; color: var(--sepia-xlight); }
+  .photo-area.vide { display: none; }
+  .ef-input { font-size: 16px; }
+  .ml, .bio-body, .sec-body { font-size: 1.02rem; }
+  .bio-body { text-align: left; }
+  #export-btn { min-height: 44px; }
+}
 </style>
 </head>
 <body>
@@ -253,10 +309,24 @@ details.union-notes p { margin:.3em 0; font-size:.9rem; line-height:1.5; }
     <h1 id="titre">Arbre Généalogique · Famille Tanguy</h1>
     <p id="sous-titre">Ascendants de Jean Gustave Marie Tanguy &middot; Kerpert, Côtes-du-Nord</p>
     <nav id="choix-arbre" aria-label="Choisir l'arbre"></nav>
+    <div id="recherche">
+      <input id="champ-recherche" type="search" placeholder="Rechercher un nom, un prénom…" autocomplete="off"
+             role="combobox" aria-label="Rechercher un ancêtre" aria-expanded="false" aria-controls="resultats">
+      <ul id="resultats" role="listbox" aria-label="Résultats"></ul>
+    </div>
   </div>
 </header>
 
-<div id="tree-container"><svg id="tree-svg"></svg></div>
+<div id="tree-container">
+  <svg id="tree-svg"></svg>
+  <div id="vue">
+    <button class="signe" id="b-plus" aria-label="Agrandir" title="Agrandir">+</button>
+    <button class="signe" id="b-moins" aria-label="Réduire" title="Réduire">−</button>
+    <button id="b-depart" title="Revenir à la personne de départ">⌂ Départ</button>
+    <button id="b-tout" title="Afficher toutes les générations">Tout déplier</button>
+  </div>
+  <div id="legend">Cliquer sur une case : fiche &nbsp;·&nbsp; pastille dorée : afficher les parents &nbsp;·&nbsp; ∞ : ancêtre présent plusieurs fois</div>
+</div>
 
 <!-- ── PANEL ── -->
 <div id="panel">
@@ -321,7 +391,6 @@ details.union-notes p { margin:.3em 0; font-size:.9rem; line-height:1.5; }
   </div>
 </div><!-- /panel -->
 
-<div id="legend">Molette : zoom &nbsp;·&nbsp; Glisser : naviguer &nbsp;·&nbsp; Clic : fiche &nbsp;·&nbsp; ● : replier/déplier &nbsp;·&nbsp; ∞ : implexe</div>
 
 <script>
 // ─── DATA ───────────────────────────────────────────────────────────────
@@ -384,7 +453,8 @@ async function afficherArbre(id) {
     `Ajoutez photos et compléments, puis exportez <code>${esc(choix.complements || 'complements.json')}</code>.`;
   document.querySelectorAll('#choix-arbre button').forEach(b => b.classList.toggle('actif', b.dataset.id === choix.id));
   closePanel();
-  buildTree();
+  champ.value = ''; fermerListe();
+  vueDepart();
 }
 window.addEventListener('hashchange', () => afficherArbre(location.hash.slice(1)).catch(console.error));
 
@@ -395,40 +465,111 @@ let currentNode = null; // currently open data node
 let editMode = false;
 
 // ─── TREE LAYOUT ─────────────────────────────────────────────────────────
-const NODE_W = 116, NODE_H = 50, GEN_H = 116;
+const NODE_W = 158, NODE_H = 72, GEN_H = 136, ECART = 14;
+const conteneur = document.getElementById('tree-container');
+const petitEcran = () => window.innerWidth <= 700;
 const svg = d3.select('#tree-svg');
+const calqueGen = svg.append('g').attr('id', 'calque-gen');   // repères de génération, fixes à gauche
 const g   = svg.append('g');
+let racine = null;      // hiérarchie D3 affichée
+let actif  = null;      // personne mise en évidence
 
-const zoom = d3.zoom().scaleExtent([0.1, 3]).on('zoom', e => g.attr('transform', e.transform));
-svg.call(zoom);
-svg.on('click', () => closePanel());
+const zoom = d3.zoom().scaleExtent([0.1, 3]).on('zoom', e => { g.attr('transform', e.transform); placerGenerations(); });
+svg.call(zoom).on('dblclick.zoom', null);
+svg.on('click', () => { closePanel(); marquer(null); });
 
-const GEN_LABELS = ['Sujet','Parents','Grands-parents',
-  'Arrière-grands-parents','A.A.G.P.','A.A.A.G.P.',
-  'Génération 7','Génération 8'];
+const GEN_LABELS = ['Départ','Parents','Grands-parents','Arrière-grands-parents'];
+
+// Une personne « _ferme » garde ses ascendants en mémoire, mais ils ne sont pas dessinés.
+const ascendants = d => (d.children || []).reduce((n, c) => n + 1 + ascendants(c), 0);
+
+function replierApres(nbGen) {
+  (function aller(d, gen) {
+    d._ferme = gen >= nbGen && (d.children || []).length > 0;
+    (d.children || []).forEach(c => aller(c, gen + 1));
+  })(treeData, 1);
+}
+
+// Affichage initial : 4 générations (3 sur téléphone), centrées sur la personne de départ
+function vueDepart() {
+  actif = null;
+  replierApres(petitEcran() ? 3 : 4);
+  buildTree();
+  const {W, H} = taille();
+  const xs = racine.descendants().map(d => d.x);
+  const k = Math.max(0.8, Math.min(1.15, W / (Math.max(...xs) - Math.min(...xs) + NODE_W + 50), (H - 110) / (racine.height * GEN_H + NODE_H)));
+  svg.call(zoom.transform, d3.zoomIdentity.translate(W/2 - racine.x*k, 34).scale(k));
+}
+
+const taille = () => ({W: conteneur.clientWidth, H: conteneur.clientHeight});
+
+// Partie de l'arbre non recouverte par la fiche
+function largeurLibre() {
+  const ouvert = document.getElementById('panel').classList.contains('open');
+  const W = taille().W;
+  return ouvert && !petitEcran() ? W - document.getElementById('panel').offsetWidth : W;
+}
+
+function centrerSur(data) {
+  const n = racine.descendants().find(d => d.data === data);
+  if (!n) return;
+  const k = Math.max(1, d3.zoomTransform(svg.node()).k);
+  svg.call(zoom.transform, d3.zoomIdentity.translate(largeurLibre()/2 - n.x*k, taille().H/2 - (n.y + NODE_H/2)*k).scale(k));
+}
+
+function marquer(data) {
+  actif = data;
+  g.selectAll('.node').classed('active', d => d.data === actif);
+}
+
+// Déplie ou replie une personne sans que sa case bouge à l'écran
+function basculer(d) {
+  const t = d3.zoomTransform(svg.node());
+  const sx = t.applyX(d.x);
+  let sy = t.applyY(d.y);
+  d.data._ferme = !d.data._ferme;
+  buildTree();
+  const n = racine.descendants().find(x => x.data === d.data);
+  if (!d.data._ferme) {   // laisse voir la génération qui vient d'apparaître
+    const bas = sy + (GEN_H + NODE_H + 30) * t.k;
+    sy -= Math.max(0, bas - (taille().H - 70));
+  }
+  svg.call(zoom.transform, d3.zoomIdentity.translate(sx - n.x*t.k, sy - n.y*t.k).scale(t.k));
+}
+
+function placerGenerations() {
+  if (!racine) return;
+  const t = d3.zoomTransform(svg.node());
+  calqueGen.selectAll('.gen').attr('transform', i => `translate(0, ${t.applyY(i * GEN_H)})`)
+    .select('.gen-label').attr('transform', `translate(8, ${-14 * Math.max(t.k, .8)})`);
+}
+
+// Coupe un texte trop long pour la case
+function ajuster(el, texte, max) {
+  el.textContent = texte;
+  if (el.getComputedTextLength() <= max) return;
+  while (texte.length > 1 && el.getComputedTextLength() > max) {
+    texte = texte.slice(0, -1).trimEnd();
+    el.textContent = texte + '…';
+  }
+}
 
 function buildTree() {
-  const root = d3.hierarchy(treeData,
-    d => (d._hidden ? null : (d.children && d.children.length ? d.children : null)));
-
-  d3.tree().nodeSize([NODE_W + 22, GEN_H])
-           .separation((a,b) => a.parent === b.parent ? 1 : 1.45)(root);
-
-  let maxDepth = 0;
-  root.each(d => { if (d.depth > maxDepth) maxDepth = d.depth; });
+  const root = racine = d3.hierarchy(treeData, d => (!d._ferme && d.children && d.children.length ? d.children : null));
+  d3.tree().nodeSize([NODE_W + ECART, GEN_H])
+           .separation((a,b) => a.parent === b.parent ? 1 : 1.12)(root);
 
   g.selectAll('*').remove();
+  calqueGen.selectAll('*').remove();
 
-  // Gen lines
-  for (let dep = 0; dep <= maxDepth; dep++) {
-    const s = root.descendants().find(d => d.depth === dep);
-    if (!s) continue;
-    g.append('line').attr('class','gen-line')
-      .attr('x1',-5000).attr('x2',5000).attr('y1',s.y).attr('y2',s.y);
-    g.append('text').attr('class','gen-label')
-      .attr('x',-90).attr('y',s.y - 5)
-      .text(GEN_LABELS[dep] || `Gén. ${dep+1}`);
-  }
+  // Repères de génération
+  const reperes = calqueGen.selectAll('.gen').data(d3.range(root.height + 1)).enter().append('g').attr('class','gen');
+  reperes.append('line').attr('class','gen-line').attr('x1',0).attr('x2','100%').attr('y1',0).attr('y2',0);
+  reperes.append('g').attr('class','gen-label').each(function(i) {
+    const e = d3.select(this), fond = e.append('rect');
+    const t = e.append('text').attr('x',8).text(GEN_LABELS[i] || `Génération ${i+1}`);
+    fond.attr('y',-10).attr('height',20).attr('rx',4).attr('width', t.node().getComputedTextLength() + 16);
+  });
 
   // Links
   g.selectAll('.link').data(root.links()).enter().append('path').attr('class','link')
@@ -441,62 +582,146 @@ function buildTree() {
   // Nodes
   const ne = g.selectAll('.node').data(root.descendants()).enter()
     .append('g')
-    .attr('class', d => `node ${d.data.gender==='F'?'female':'male'}${d.depth===0?' root':''}${d.data.implexe?' implexe':''}`)
+    .attr('class', d => `node ${d.data.gender==='F'?'female':'male'}${d.depth===0?' root':''}${d.data.implexe?' implexe':''}${d.data===actif?' active':''}`)
     .attr('transform', d => `translate(${d.x - NODE_W/2}, ${d.y})`);
 
-  ne.append('rect').attr('width',NODE_W).attr('height',NODE_H).attr('rx',4).attr('ry',4)
+  ne.append('rect').attr('width',NODE_W).attr('height',NODE_H).attr('rx',6).attr('ry',6)
     .on('click', (ev, d) => {
       ev.stopPropagation();
       openPanel(d.data);
-      g.selectAll('.node').classed('active', false);
-      d3.select(ev.currentTarget.parentNode).classed('active', true);
+      marquer(d.data);
     });
 
   ne.each(function(d) {
     const grp = d3.select(this);
-    const sur  = d.data.surname || '';
-    const giv  = (d.data.given || '').split(' ')[0];
-    const y0   = NODE_H * 0.32;
-    grp.append('text').attr('class','lname').attr('x',NODE_W/2).attr('y',y0).text(sur);
-    grp.append('text').attr('class','fname').attr('x',NODE_W/2).attr('y',y0+14).text(giv);
-    grp.append('text').attr('class','years').attr('x',NODE_W/2).attr('y',NODE_H-7)
-      .text(`${d.data.born||'?'} — ${d.data.died||'?'}`);
-    if (d.data.implexe) grp.append('text').attr('class','implexe-mark')
-      .attr('x',NODE_W-5).attr('y',12).text('∞').append('title')
-      .text(`Implexe : apparaît ${d.data.implexe} fois dans l'arbre`);
+    const x = NODE_W/2, max = NODE_W - 14;
+    const inconnu = !d.data.born && !d.data.died;
+    ajuster(grp.append('text').attr('class','lname').attr('x',x).attr('y',23).node(), d.data.surname || '?', d.data.implexe ? max - 24 : max);
+    ajuster(grp.append('text').attr('class','fname').attr('x',x).attr('y',42).node(), d.data.given || '', max);
+    ajuster(grp.append('text').attr('class','years').attr('x',x).attr('y',61).node(),
+      inconnu ? 'dates inconnues' : `${d.data.born||'?'} – ${d.data.died||'?'}`, max);
+    grp.append('title').text(`${d.data.given||''} ${d.data.surname||''}`.trim() +
+      (d.data.implexe ? ` — apparaît ${d.data.implexe} fois dans l'arbre` : ''));
+    if (d.data.implexe) grp.append('text').attr('class','implexe-mark').attr('x',NODE_W-7).attr('y',18).text('∞');
   });
 
-  // Collapse buttons
-  ne.each(function(d) {
-    const has = (d.data.children && d.data.children.length) ||
-                (d.data._hidden  && d.data._hidden.length);
-    if (!has) return;
-    const btn = d3.select(this).append('g').attr('class','collapse-btn')
-      .attr('transform',`translate(${NODE_W/2},${NODE_H+10})`)
-      .on('click', (ev, d) => {
-        ev.stopPropagation();
-        if (d.data.children && d.data.children.length) {
-          d.data._hidden = d.data.children; d.data.children = [];
-        } else if (d.data._hidden) {
-          d.data.children = d.data._hidden; d.data._hidden = null;
-        }
-        buildTree();
-      });
-    btn.append('circle').attr('r',8);
-    btn.append('text').text(
-      (d.data._hidden && d.data._hidden.length) ? '+' : '−');
+  // Pastilles : « + 12 » = 12 ascendants à afficher, « − » = replier
+  ne.filter(d => (d.data.children || []).length).each(function(d) {
+    const ferme = d.data._ferme, n = ascendants(d.data);
+    const l = ferme ? 26 + 8 * String(n).length : 26;
+    const btn = d3.select(this).append('g').attr('class',`collapse-btn${ferme ? ' ferme' : ''}`)
+      .attr('transform',`translate(${NODE_W/2},${NODE_H+13})`)
+      .on('click', (ev, d) => { ev.stopPropagation(); basculer(d); });
+    btn.append('rect').attr('class','pastille').attr('x',-l/2).attr('y',-11).attr('width',l).attr('height',22).attr('rx',11);
+    btn.append('text').text(ferme ? `+ ${n}` : '−');
+    btn.append('title').text(ferme ? `Afficher les parents (${n} ascendants connus)` : 'Replier');
   });
 
-  // Center on root
-  const W = window.innerWidth, H = window.innerHeight - 60;
-  const xs = root.descendants().map(d => d.x);
-  const span = Math.max(...xs) - Math.min(...xs) + NODE_W + 60;
-  const k = Math.max(0.45, Math.min(0.72, W / span, (H - 40) / ((maxDepth + 1) * GEN_H)));
-  const cx = root.x;   // centré sur la personne de départ
-  svg.call(zoom.transform, d3.zoomIdentity.translate(W/2 - cx*k, 40).scale(k));
+  document.getElementById('b-tout').textContent = resteFerme(treeData) ? 'Tout déplier' : 'Replier';
+  placerGenerations();
 }
 
-// buildTree() is called after data loads
+const resteFerme = d => d._ferme || (d.children || []).some(resteFerme);
+
+document.getElementById('b-plus').addEventListener('click', () => svg.transition().duration(200).call(zoom.scaleBy, 1.3));
+document.getElementById('b-moins').addEventListener('click', () => svg.transition().duration(200).call(zoom.scaleBy, 1/1.3));
+document.getElementById('b-depart').addEventListener('click', () => { closePanel(); vueDepart(); });
+document.getElementById('b-tout').addEventListener('click', () => {
+  if (!resteFerme(treeData)) { closePanel(); vueDepart(); return; }
+  forEachNode(treeData, n => { n._ferme = false; });
+  const t = d3.zoomTransform(svg.node()), sx = t.applyX(racine.x), sy = t.applyY(0);
+  buildTree();
+  svg.call(zoom.transform, d3.zoomIdentity.translate(sx - racine.x*t.k, sy).scale(t.k));
+});
+
+// ─── RECHERCHE ───────────────────────────────────────────────────────────
+const champ = document.getElementById('champ-recherche'), liste = document.getElementById('resultats');
+const simplifier = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').replace(/œ/gi, 'oe').toLowerCase();
+const MAX_RESULTATS = 30;
+let trouves = [], choisi = -1;
+
+function chercher() {
+  const mots = simplifier(champ.value).split(/\s+/).filter(Boolean);
+  trouves = []; choisi = -1;
+  if (!mots.length || !treeData) return fermerListe();
+  const vus = new Set();
+  (function aller(d, gen) {
+    if (!vus.has(d.id)) {
+      vus.add(d.id);
+      const nom = simplifier(`${d.given} ${d.surname}`);
+      if (mots.every(m => nom.includes(m))) trouves.push({d, gen});
+    }
+    (d.children || []).forEach(c => aller(c, gen + 1));
+  })(treeData, 1);
+  trouves.sort((a, b) => a.gen - b.gen);
+  const total = trouves.length;
+  trouves = trouves.slice(0, MAX_RESULTATS);
+  liste.innerHTML = trouves.map(({d, gen}, i) =>
+    `<li role="option" id="res-${i}" data-i="${i}">${esc(d.given)} <strong>${esc(d.surname)}</strong>` +
+    `<small>${d.born || d.died ? esc(`${d.born||'?'} – ${d.died||'?'}`) : 'dates inconnues'}` +
+    `${d.lieu_naissance ? ' · ' + esc(d.lieu_naissance) : ''} · génération ${gen}</small></li>`).join('') +
+    (total === 0 ? '<li class="info">Aucun ancêtre trouvé dans cet arbre</li>'
+      : total > MAX_RESULTATS ? `<li class="info">${total - MAX_RESULTATS} autres : précisez la recherche</li>` : '');
+  liste.classList.add('ouvert');
+  champ.setAttribute('aria-expanded', 'true');
+  if (total) surligner(0);
+}
+
+function surligner(i) {
+  choisi = i;
+  liste.querySelectorAll('[role=option]').forEach((li, k) => {
+    li.classList.toggle('choisi', k === i);
+    li.setAttribute('aria-selected', k === i);
+    if (k === i) li.scrollIntoView({block: 'nearest'});
+  });
+  champ.setAttribute('aria-activedescendant', `res-${i}`);
+}
+
+function fermerListe() {
+  liste.classList.remove('ouvert'); liste.innerHTML = '';
+  champ.setAttribute('aria-expanded', 'false'); champ.removeAttribute('aria-activedescendant');
+}
+
+// Déplie le chemin jusqu'à la personne, la centre et la met en évidence
+function allerA(data) {
+  (function ouvrir(d) {
+    if (d === data) return true;
+    if ((d.children || []).some(ouvrir)) { d._ferme = false; return true; }
+    return false;
+  })(treeData);
+  actif = data;
+  buildTree();
+  if (petitEcran()) closePanel(); else openPanel(data);   // au téléphone, la fiche cacherait l'arbre
+  centrerSur(data);
+}
+
+function choisirResultat(i) {
+  if (!trouves[i]) return;
+  const {d} = trouves[i];
+  champ.value = ''; fermerListe(); champ.blur();
+  allerA(d);
+}
+
+champ.addEventListener('input', chercher);
+champ.addEventListener('focus', () => { if (champ.value) chercher(); });
+champ.addEventListener('blur', () => setTimeout(fermerListe, 150));
+champ.addEventListener('keydown', e => {
+  if (e.key === 'Escape') { champ.value = ''; fermerListe(); champ.blur(); }
+  if (!trouves.length || !liste.classList.contains('ouvert')) return;
+  if (e.key === 'ArrowDown') { e.preventDefault(); surligner((choisi + 1) % trouves.length); }
+  if (e.key === 'ArrowUp')   { e.preventDefault(); surligner((choisi - 1 + trouves.length) % trouves.length); }
+  if (e.key === 'Enter')     { e.preventDefault(); choisirResultat(choisi); }
+});
+liste.addEventListener('mousedown', e => {
+  e.preventDefault();   // garde le champ actif jusqu'au clic
+});
+liste.addEventListener('click', e => {
+  const li = e.target.closest('[role=option]');
+  if (li) choisirResultat(+li.dataset.i);
+});
+
+// Les largeurs de texte dépendent des polices : on redessine quand elles sont chargées
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(() => { if (treeData) buildTree(); });
 
 // ─── PANEL: VIEW ─────────────────────────────────────────────────────────
 function openPanel(d) {
@@ -506,6 +731,7 @@ function openPanel(d) {
   // photo
   const pArea = document.getElementById('v-photo');
   pArea.innerHTML = '';
+  pArea.classList.toggle('vide', !d.photo);
   if (d.photo) {
     const img = document.createElement('img');
     img.src = d.photo; img.alt = d.given;
@@ -617,7 +843,7 @@ function saveEdit() {
   buildTree();
 }
 
-function forEachNode(n, fn) { fn(n); (n.children || []).concat(n._hidden || []).forEach(x => forEachNode(x, fn)); }
+function forEachNode(n, fn) { fn(n); (n.children || []).forEach(x => forEachNode(x, fn)); }
 
 function cancelEdit() {
   editMode = false;
@@ -631,7 +857,6 @@ function closePanel() {
   if (editMode) cancelEdit();
   document.getElementById('panel').classList.remove('open');
   currentNode = null;
-  g.selectAll('.node').classed('active', false);
 }
 
 // ─── UNSAVED & EXPORT ────────────────────────────────────────────────────
@@ -681,7 +906,7 @@ document.addEventListener('drop', e => {
         markUnsaved();
       }
       closePanel();
-      buildTree();
+      vueDepart();
       document.getElementById('export-hint').textContent =
         'Données importées depuis ' + file.name;
     } catch(err) {
